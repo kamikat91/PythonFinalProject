@@ -1,13 +1,14 @@
 from customer import *
 
 class Rental():
-	rentalIDnumber = 0
-	def __init__(self, skies_rented, snowboards_rented, rental_length, customerIDnumber):
+	rental_ID_number = 0
+	def __init__(self, skies_rented, snowboards_rented, rental_length, customer_ID_number):
 		self.skies_rented = skies_rented
 		self.snowboards_rented = snowboards_rented
 		self.rental_length = rental_length
-		self.customerIDnumber = customerIDnumber
-		Rental.rentalIDnumber += 1
+		self.customer_ID_number = customer_ID_number
+		Rental.rental_ID_number += 1
+		self.ID_number = Rental.rental_ID_number
 		self.IsClosed = False
 
 	def display(self):
