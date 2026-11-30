@@ -31,14 +31,20 @@ def display_customer_rentals(the_shop):
     the_customer.display()
 
 def open_rentals(the_shop):
-    for rental in rentals_list:
-        
+    for rental in the_shop.rentals_list:
+        if rental.IsClosed == True:
+            rental.display
 
 def new_rental(the_shop):
-    skies_rented = int(input("How many skies rented? "))
-    snowboards_rented = int(input("How many snowboards rented? "))
-    rental_length = int(input("How long are you renting for? (in Hours) "))
-    customer_ID_number = int(input("What is the ID of the customer whose renting? "))
+    does_customerID_exist = input("Does the customer ID already exist? (yes or no)")
+    if does_customerID_exist == "no":
+        print("please add a customer")
+    elif does_customerID_exist == "yes":
+        skies_rented = int(input("How many skies rented? "))
+        snowboards_rented = int(input("How many snowboards rented? "))
+        rental_length = int(input("How long are you renting for? (in Hours) "))
+        customer_ID_number = int(input("What is the ID of the customer whose renting? "))
+    
 
 
 
@@ -57,6 +63,10 @@ def main():
             display_customer(the_shop)
         elif choice == 3:
             display_customer_rentals(the_shop)
+        elif choice == 4:
+            open_rentals(the_shop)
+        elif choice == 5:
+            new_rental(the_shop)
         elif choice == 9:
             menu_open = False
 
