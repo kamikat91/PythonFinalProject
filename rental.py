@@ -12,4 +12,4 @@ class Rental():
 		self.IsClosed = False
 
 	def display(self):
-		print(f"Skies rented: {self.skies_rented}\nSnowboards rented: {self.snowboards_rented}\nRental length: {self.rental_length}")
+		print(f"Rental ID: {self.ID_number}\nskies rented: {self.skies_rented}\nSnowboards rented: {self.snowboards_rented}\nRental length: {self.rental_length}")

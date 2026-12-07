@@ -24,19 +24,24 @@ def display_customer(the_shop):
     the_ID = int(input("Whats the ID number? "))
     the_customer = the_shop.find_customer(the_ID)
     the_customer.display()
+    
 
 def display_customer_rentals(the_shop):
     the_ID = int(input("Whats the ID number? "))
     the_customer = the_shop.find_customer(the_ID)
     the_customer.display()
+    rentals = the_shop.find_rentals_for_customer(the_ID)
+    for rental in rentals:
+        rental.display()
+   
 
 def open_rentals(the_shop):
     for rental in the_shop.rentals_list:
-        if rental.IsClosed == True:
-            rental.display
+        if rental.IsClosed == False:
+            rental.display()
 
 def new_rental(the_shop):
-    does_customerID_exist = input("Does the customer ID already exist? (yes or no)")
+    does_customerID_exist = input("Does the customer ID already exist? (yes or no) ")
     if does_customerID_exist == "no":
         print("please add a customer")
     elif does_customerID_exist == "yes":
@@ -44,7 +49,21 @@ def new_rental(the_shop):
         snowboards_rented = int(input("How many snowboards rented? "))
         rental_length = int(input("How long are you renting for? (in Hours) "))
         customer_ID_number = int(input("What is the ID of the customer whose renting? "))
-    
+        the_shop.add_rental(skies_rented, snowboards_rented, rental_length, customer_ID_number)
+
+def return_rental(the_shop):
+    rental_ID = int(input("What is the ID of the rental to return? "))
+    the_shop.complete_rental(rental_ID)
+
+def display_current_inventory(the_shop):
+    print(f"There are {the_shop.number_of_skis_in_inventory} skies in inventory")
+    print(f"There are {the_shop.number_of_snowboards_in_inventory} snowboards in inventory")
+
+def display_statistics(the_shop):
+    print(f"The shop has made {the_shop.total_income} dollars")
+    print(f"There are {len(the_shop.customer_list)} customers in the shop")
+    print(f"There are {len(the_shop.rentals_list)} rentals in the shop")
+
 
 
 
@@ -67,6 +86,12 @@ def main():
             open_rentals(the_shop)
         elif choice == 5:
             new_rental(the_shop)
+        elif choice == 6:
+            return_rental(the_shop)
+        elif choice == 7:
+            display_current_inventory(the_shop)
+        elif choice == 8:
+            display_statistics(the_shop)
         elif choice == 9:
             menu_open = False
 
