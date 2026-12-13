@@ -30,7 +30,6 @@ class Shop():
     def add_customer(self, lname, phonenumber):
         new_customer = Customer(lname, phonenumber)
         self.customer_list.append(new_customer)
-        print(self.customer_list)
        
         print(f"Customer ID number is {new_customer.ID_number}")
 
